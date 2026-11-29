@@ -14,3 +14,5 @@
 	editor= "nvim"
 [alias]
 	amend = commit --amend
+[push]
+	autoSetupRemote = true
