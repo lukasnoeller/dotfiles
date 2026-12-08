@@ -1,0 +1,53 @@
+:   # --- Basics ------------------------------------------------------------- Alt as the modifier (your choice)
+ Vj  set $mod Mod1
+
+   # Font for the i3 bar and dmenu
+   font pango:DejaVu Sans 10
+
+   # --- Launch things ------------------------------------------------------ New terminal (Ghostty)
+   bindcode $mod+Return exec ghostty
+
+   # Quit the focused window
+   bindcode $mod+Shift+e kill
+
+   # Command mode: type any i3 command at the bottom bar (e.g. "workspace 3")
+   bindcode $mod+Shift+d mode "command" mode "command" {
+       bindsym Return exec --no-startup-id i3-input -F "%s" -l 50 "Command: " bindsym Escape mode "default"
+   }
+
+   # --- Reload / restart ---------------------------------------------------
+   bindcode $mod+comma reload # after editing this file bindcode $mod+Shift+c restart # if i3 gets wedged
+
+   # --- Movement & layout -------------------------------------------------- Focus windows like vim (h=left j=down k=up l=right)
+   bindcode $mod+h focus left bindcode $mod+j focus down bindcode $mod+k focus up bindcode $mod+l focus right
+
+   # Split the focused container:
+   #   |  -> new window lands LEFT/RIGHT (vertical split)
+   #   _ -> new window lands TOP/BOTTOM (horizontal split)
+   bindcode $mod+bar split vertical bindcode $mod+minus split horizontal
+
+   # Toggle orientation of the focused split
+   bindcode $mod+o toggle split
+
+   # Toggle fullscreen / floating (floating is for dialogs & video)
+   bindcode $mod+f fullscreen toggle bindcode $mod+Shift+space floating toggle
+
+   # Resize mode (vim keys + arrows, Enter/Escape to finish)
+   bindcode $mod+r mode "resize" mode "resize" {
+       bindsym h resize shrink width 10 px and or grow height 10 px bindsym j resize shrink height 10 px and or grow width 10 px bindsym k resize grow height 10 px and or shrink width 10 px bindsym l resize grow width 10 px and or shrink height 
+       10 px bindsym Return mode "default" bindsym Escape mode "default"
+   }
+
+   # --- Workspaces --------------------------------------------------------- Workspaces 1-9 on output 1
+   workspace 1 number 1 workspace 2 number 2 workspace 3 number 3 workspace 4 number 4 workspace 5 number 5 workspace 6 number 6 workspace 7 number 7 workspace 8 number 8 workspace 9 number 9
+
+   # Switch to workspace
+   bindcode $mod+1 workspace number 1 bindcode $mod+2 workspace number 2 bindcode $mod+3 workspace number 3 bindcode $mod+4 workspace number 4 bindcode $mod+5 workspace number 5 bindcode $mod+6 workspace number 6 bindcode $mod+7 workspace number 
+   7 bindcode $mod+8 workspace number 8 bindcode $mod+9 workspace number 9
+
+   # Move focused window to workspace
+   bindcode $mod+Shift+1 move container to workspace number 1 bindcode $mod+Shift+2 move container to workspace number 2 bindcode $mod+Shift+3 move container to workspace number 3 bindcode $mod+Shift+4 move container to workspace number 4 
+   bindcode $mod+Shift+5 move container to workspace number 5 bindcode $mod+Shift+6 move container to workspace number 6 bindcode $mod+Shift+7 move container to workspace number 7 bindcode $mod+Shift+8 move container to workspace number 8 
+   bindcode $mod+Shift+9 move container to workspace number 9
+
+   # ---

@@ -1,0 +1,97 @@
+# --- Basics -------------------------------------------------------------
+# Alt as the modifier (your choice)
+set $mod Mod1
+
+# Font for the i3 bar and dmenu
+font pango:DejaVu Sans 10
+
+# --- Launch things ------------------------------------------------------
+# New program (any)
+bindsym $mod+Return exec dmenu_run
+# New terminal (Ghostty)
+bindsym $mod+t exec ghostty
+
+# Quit the focused window
+bindsym $mod+Shift+e kill
+
+# Command mode: type any i3 command at the bottom bar (e.g. "workspace 3")
+bindsym $mod+Shift+d mode "command"
+mode "command" {
+   bindsym Return exec --no-startup-id i3-input -F "%s" -l 50 "Command: "
+   bindsym Escape mode "default"
+}
+
+# --- Reload / restart ---------------------------------------------------
+# after editing this file
+bindsym $mod+comma   reload
+# if i3 gets wedged
+bindsym $mod+Shift+c restart
+
+# --- Movement & layout --------------------------------------------------
+# Focus windows like vim (h=left j=down k=up l=right)
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+
+# Split the focused container:
+#   |  -> new window lands LEFT/RIGHT   (vertical split)
+#   _  -> new window lands TOP/BOTTOM   (horizontal split)
+bindsym $mod+bar  split vertical
+bindsym $mod+minus split horizontal
+
+# Toggle orientation of the focused split
+bindsym $mod+o toggle split
+
+# Toggle fullscreen / floating (floating is for dialogs & video)
+bindsym $mod+f fullscreen toggle
+bindsym $mod+Shift+space floating toggle
+
+# Resize mode (vim keys + arrows, Enter/Escape to finish)
+bindsym $mod+r mode "resize"
+mode "resize" {
+   bindsym h resize shrink width 10 px and or grow height 10 px
+   bindsym j resize shrink height 10 px and or grow width 10 px
+   bindsym k resize grow height 10 px and or shrink width 10 px
+   bindsym l resize grow width 10 px and or shrink height 10 px
+   bindsym Return mode "default"
+   bindsym Escape mode "default"
+}
+
+# --- Workspaces ---------------------------------------------------------
+# Workspaces 1-9 on output 1
+
+# Switch to workspace
+bindsym $mod+1   workspace number 1
+bindsym $mod+2   workspace number 2
+bindsym $mod+3   workspace number 3
+bindsym $mod+4   workspace number 4
+bindsym $mod+5   workspace number 5
+bindsym $mod+6   workspace number 6
+bindsym $mod+7   workspace number 7
+bindsym $mod+8   workspace number 8
+bindsym $mod+9   workspace number 9
+
+# Move focused window to workspace
+bindsym $mod+Shift+1 move container to workspace number 1
+bindsym $mod+Shift+2 move container to workspace number 2
+bindsym $mod+Shift+3 move container to workspace number 3
+bindsym $mod+Shift+4 move container to workspace number 4
+bindsym $mod+Shift+5 move container to workspace number 5
+bindsym $mod+Shift+6 move container to workspace number 6
+bindsym $mod+Shift+7 move container to workspace number 7
+bindsym $mod+Shift+8 move container to workspace number 8
+bindsym $mod+Shift+9 move container to workspace number 9
+
+# Move the focused workspace between monitors
+bindsym $mod+Shift+h move workspace to output left
+bindsym $mod+Shift+l move workspace to output right
+
+# Switch between US and German layout using Alt + Shift
+exec_always --no-startup-id setxkbmap -model pc105 -layout us,de -option grp:win_space_toggle
+
+# --- Bar ----------------------------------------------------------------
+bar {
+   position bottom
+   status_command i3blocks   # drop the whole bar {} block if you don't want a bar at all
+}
