@@ -123,4 +123,4 @@ alias config='git --git-dir=$HOME/.dotfiles --work-tree=$HOME'
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
 eval "$(pyenv init - bash)"
 set -o vi
-bash -c "$(shuf -e 'neofetch' 'cmatrix' 'fortune | cowsay -f stegosaurus' -n1)"
+bash -c "$(shuf -e 'fastfetch' 'cmatrix' 'fortune | cowsay -f stegosaurus' -n1)"
